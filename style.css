@@ -1,0 +1,44 @@
+@import "/base.css";
+
+/* Layouts */
+intro-text {
+    display: block;
+}
+
+nav-container {
+    display: block;
+    max-width: min(32rem, calc(80% - 4rem));
+    margin: auto;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+
+section-heading {
+    display: block;
+    margin-top: 2.55rem;
+    font-weight: 500;
+}
+
+section-list {
+    margin-top: 0.85rem;
+    display: grid;
+    gap: 0rem;
+}
+
+/* Text */
+name {
+    font-style: italic;
+}
+
+name > a {
+    text-decoration: none;
+}
+
+name > a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+num {
+    text-align: right;
+}

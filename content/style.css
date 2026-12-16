@@ -1,0 +1,231 @@
+@import "/base.css";
+
+body {
+    counter-reset: footnotes -1;
+}
+
+/* Essay */
+essay-container {
+    max-width: min(32rem, calc(90% - 4rem));
+    display: block;
+    margin: auto;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+
+@media (max-width: 40rem) {
+    essay-container {
+        max-width: none;
+        margin-left: calc(5% + 4rem);
+        margin-right: 5%;
+    }
+}
+
+essay-title {
+    display: block;
+    font-weight: 500;
+}
+
+essay-subtitle {
+    display: block;
+    font-style: italic;
+    margin-bottom: 1.45em;
+}
+
+essay-text {
+    /* Layout */
+    display: grid;
+    grid-template-columns: 4rem auto;
+    margin-left: -4rem;
+    row-gap: 1.45em;
+}
+
+/* Text */
+num {
+    font-weight: 400;
+}
+
+unit {
+    display: flex;
+    flex-direction: column;
+    gap: 1.45em;
+}
+
+blockquote {
+    display: grid;
+    row-gap: 0.425rem;
+    margin-left: 1.75rem;
+    margin-top: -0.425rem;
+    margin-bottom: -0.425rem;
+}
+
+blockquote > *, blockquote > * > * {
+    font-size: 0.82rem;
+}
+
+blockquote > ul {
+    margin-left: 1.9rem;
+}
+
+/* Footnotes */
+essay-footnotes {
+    display: block;
+
+    margin-top: 1.7rem;
+    padding-top: 0.85rem;
+    border-top: solid #00000060 1px;
+}
+
+a {
+    text-decoration: none;
+}
+
+fn {
+    counter-increment: footnotes;
+
+    vertical-align: super;
+    line-height: 0;
+    
+    font-size: 0;
+}
+
+fn::after {
+    content: counter(footnotes);
+    font-size: 0.5rem;
+    cursor: pointer;
+}
+
+fn:hover::after {
+    outline: thin dotted;
+    outline-offset: 1px;
+}
+
+#footnotes li {
+    list-style-type: none;
+    margin-left: 1em;
+    font-size: 0.66rem;
+}
+
+#footnotes li > a {
+    vertical-align: super;
+    line-height: 0;
+    font-size: 0.5rem;
+}
+
+#footnotes li > * {
+    font-size: 0.66rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes fn-flash {
+        from { background: #00000022; }
+        to   { background: transparent; }
+    }
+
+    #footnotes li:target, a[id^="fnr-"]:target {
+        animation: fn-flash 2s ease-out;
+    }
+}
+
+/* Passages */
+passage {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(32rem, calc(100% - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 0.85rem;
+    background-color: #ddd;
+    border: solid #00000060 1px;
+}
+
+passage, passage * {
+    font-size: 0.75rem;
+}
+
+passage > p + p {
+    margin-top: 0.85rem;
+}
+
+passage mark {
+    background: #00000018;
+}
+
+passage > cite {
+    display: block;
+    margin-bottom: 0.85rem;
+    font-style: normal;
+}
+
+passage > page {
+    display: block;
+    margin-top: 0.85rem;
+    text-align: right;
+}
+
+passage > cite, passage > cite *, passage > page {
+    font-weight: 500;
+}
+
+#footnotes li[tabindex] {
+    cursor: pointer;
+}
+
+#footnotes li:focus > passage {
+    display: block;
+}
+
+body:has(#footnotes li:focus) {
+    overflow: hidden;
+}
+
+@media (max-width: 40rem) {
+    passage {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        max-height: 50vh;
+        overflow-y: scroll;
+        border-width: 1px 0 0 0;
+    }
+}
+
+/* Back Button */
+back-button {
+    margin-top: 1.7rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 1rem;
+}
+
+back-button > a {
+    font-weight: 400;
+    font-size: 0.8rem;
+    text-decoration: none;
+    grid-column: 2;
+}
+
+back-button > a[rel="prev"] {
+    grid-column: 1;
+    justify-self: end;
+}
+
+back-button > a[rel="next"] {
+    grid-column: 3;
+    justify-self: start;
+}
+
+back-button > a:not([href]) {
+    color: #00000060;
+    pointer-events: none;
+}
+
+back-button > a:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
